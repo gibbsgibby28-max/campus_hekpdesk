@@ -36,6 +36,9 @@ if ($page === 'login' || $page === 'register') {
                 <?php endif; ?>
                 <button class="button button-primary button-full auth-submit" type="submit"><?= $page === 'login' ? 'Sign in' : 'Create account' ?><span aria-hidden="true">→</span></button>
             </form>
+            <?php if ($page === 'login' && function_exists('google_enabled') && google_enabled()): ?>
+                <a class="button button-light button-full" href="google_login.php" style="margin-top:12px">Continue with Google</a>
+            <?php endif; ?>
             <div class="auth-switch"><?= $page === 'login' ? "New to Campus Helpdesk? <a href=\"" . e(url('register')) . '">Create an account</a>' : 'Already have an account? <a href="' . e(url('login')) . '">Sign in</a>' ?></div>
         </section>
     </div>
